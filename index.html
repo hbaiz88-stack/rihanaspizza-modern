@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rihana's Pizza & Wings - Premium handcrafted pizzas, wings, and halal-friendly options in North Phoenix. Order online or visit us today!">
+    <meta name="keywords" content="pizza, wings, North Phoenix, halal, online ordering, delivery, takeout">
+    <meta name="author" content="Rihana's Pizza & Wings">
+    <meta property="og:title" content="Rihana's Pizza & Wings - Best Pizza in North Phoenix">
+    <meta property="og:description" content="Handcrafted pizzas and wings with premium ingredients. Order online now!">
+    <meta property="og:type" content="business.business">
+    <meta property="og:url" content="https://rihanaspizza-modern.com">
+    <meta property="og:image" content="/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rihana's Pizza & Wings">
+    <meta name="twitter:description" content="Premium handcrafted pizzas and wings">
+    <title>Rihana's Pizza & Wings - North Phoenix Pizza Delivery & Takeout</title>
+    <link rel="canonical" href="https://rihanaspizza-modern.com">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Restaurant",
+      "name": "Rihana's Pizza & Wings",
+      "image": "/images/restaurant.jpg",
+      "description": "Handcrafted pizzas, wings, and halal-friendly options",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3143 E Greenway Rd #903",
+        "addressLocality": "Phoenix",
+        "addressRegion": "AZ",
+        "postalCode": "85032",
+        "addressCountry": "US"
+      },
+      "telephone": "+1-602-555-PIZZA",
+      "url": "https://rihanaspizza-modern.com",
+      "servesCuisine": "Pizza, Italian, Mediterranean",
+      "priceRange": "$$",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "284"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "11:00",
+        "closes": "22:00"
+      }
+    }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">🍕 Rihana's Pizza & Wings</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#ai-recommender">AI Recommendations</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="btn-order">Order Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Handcrafted Pizza, Premium Quality</h1>
+            <p>Experience authentic Italian flavors with a modern twist</p>
+            <button class="btn-primary" onclick="document.getElementById('ai-recommender').scrollIntoView()">Get AI Recommendations</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🔥 Premium Ingredients</h3>
+                    <p>Fresh, high-quality ingredients in every bite</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🌙 Halal Friendly</h3>
+                    <p>Certified halal options for our community</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Fast Delivery</h3>
+                    <p>Quick pickup and delivery options available</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🤖 AI Powered</h3>
+                    <p>Smart recommendations based on your preferences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Recommender Section -->
+    <section id="ai-recommender" class="ai-recommender">
+        <div class="container">
+            <h2>🤖 AI Menu Recommender</h2>
+            <p>Tell us your preferences and get personalized recommendations</p>
+            
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <label>What's your spice level?</label>
+                    <select id="spiceLevel">
+                        <option>Mild</option>
+                        <option>Medium</option>
+                        <option>Hot</option>
+                        <option>Extra Hot</option>
+                    </select>
+                </div>
+
+                <div class="quiz-question">
+                    <label>Preferred protein?</label>
+                    <select id="protein">
+                        <option>Vegetarian</option>
+                        <option>Chicken</option>
+                        <option>Beef</option>
+                        <option>Mixed Meats</option>
+                        <option>Seafood</option>
+                    </select>
+                </div>
+
+                <div class="quiz-question">
+                    <label>Dietary preference?</label>
+                    <select id="dietary">
+                        <option>No Preference</option>
+                        <option>Halal</option>
+                        <option>Vegan</option>
+                        <option>Gluten-Free</option>
+                    </select>
+                </div>
+
+                <button class="btn-primary" onclick="getAIRecommendation()">Get My Recommendation</button>
+            </div>
+
+            <div id="recommendation" class="recommendation-box" style="display:none;">
+                <h3>Your Personalized Recommendation 🎯</h3>
+                <p id="recommendationText"></p>
+                <button class="btn-primary" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2>Our Menu</h2>
+            
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="filterMenu('all')">All</button>
+                <button class="tab-btn" onclick="filterMenu('pizzas')">Pizzas</button>
+                <button class="tab-btn" onclick="filterMenu('wings')">Wings</button>
+                <button class="tab-btn" onclick="filterMenu('specials')">Specials</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <div class="chat-header">
+            <h3>🤖 Chat with Rihana's AI</h3>
+            <span class="close-chat" onclick="toggleChat()">✕</span>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Ask about menu, orders, or allergies..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+    <button class="chat-toggle" onclick="toggleChat()">💬</button>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>📍 Location</h3>
+                    <p>3143 E Greenway Rd #903<br>Phoenix, AZ 85032</p>
+                </div>
+                <div class="contact-info">
+                    <h3>📱 Phone</h3>
+                    <p><a href="tel:+16025555555">+1 (602) 555-5555</a></p>
+                </div>
+                <div class="contact-info">
+                    <h3>🕐 Hours</h3>
+                    <p>Mon-Sun: 11:00 AM - 10:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Rihana's Pizza & Wings. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Facebook</a> | 
+                <a href="#">Instagram</a> | 
+                <a href="#">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

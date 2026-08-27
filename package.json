@@ -1,0 +1,13 @@
+{
+  "name": "rihanaspizza-modern",
+  "version": "1.0.0",
+  "description": "Modern pizza restaurant website with SEO and AI features",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": ["pizza", "restaurant", "ai", "seo"],
+  "author": "hbaiz88-stack",
+  "license": "MIT"
+}
